@@ -2,6 +2,7 @@
   --turquoise: #21cdb6;
   --neon: #6dff91;
   --mint: #dffdf5;
+  --blush: #ffe7f1;
   --white: #fff;
   --ink: #174f4c;
 }
@@ -19,7 +20,9 @@ body {
   background:
     radial-gradient(circle at 15% 12%, #fff 0 7%, transparent 25%),
     radial-gradient(circle at 82% 12%, rgba(194, 255, 221, 0.8), transparent 27%),
-    linear-gradient(145deg, #f9fffd 0%, #dffdf5 43%, #e7fff0 72%, #fafffe 100%);
+    radial-gradient(circle at 12% 78%, rgba(255, 207, 228, 0.58), transparent 31%),
+    radial-gradient(circle at 88% 67%, rgba(255, 229, 240, 0.72), transparent 28%),
+    linear-gradient(145deg, #fff9fc 0%, #dffdf5 40%, #fff0f7 72%, #fafffe 100%);
 }
 
 body::after {
@@ -185,6 +188,35 @@ h1 {
 .card-shell:nth-child(1) { animation-delay: 0.1s; }
 .card-shell:nth-child(2) { animation-delay: 0.19s; }
 .card-shell:nth-child(3) { animation-delay: 0.28s; }
+
+.card-shell::before {
+  position: absolute;
+  z-index: 2;
+  inset: -2px -2px 18px;
+  padding: 2px;
+  border-radius: 43px;
+  content: "";
+  pointer-events: none;
+  opacity: 0.72;
+  background: conic-gradient(
+    from 0deg,
+    #6dff91,
+    #20d8c1,
+    #ffffff,
+    #ffbddd,
+    #20d8c1,
+    #6dff91
+  );
+  box-shadow:
+    0 0 9px rgba(70, 255, 151, 0.58),
+    0 0 19px rgba(27, 218, 190, 0.34);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: neonPulse 2.8s ease-in-out infinite;
+}
 
 .card-shell::after {
   position: absolute;
@@ -410,6 +442,24 @@ footer span { color: #25b69d; }
 @keyframes bubbleFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-19px); }
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    opacity: 0.55;
+    filter: brightness(0.92);
+    box-shadow:
+      0 0 7px rgba(70, 255, 151, 0.45),
+      0 0 14px rgba(27, 218, 190, 0.25);
+  }
+  50% {
+    opacity: 0.94;
+    filter: brightness(1.15);
+    box-shadow:
+      0 0 12px rgba(70, 255, 151, 0.82),
+      0 0 27px rgba(27, 218, 190, 0.52),
+      0 0 38px rgba(255, 189, 221, 0.24);
+  }
 }
 
 @media (max-width: 760px) {
